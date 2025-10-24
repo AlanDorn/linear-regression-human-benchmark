@@ -1,0 +1,24 @@
+Project Summary
+	The situation I intend to perform linear regression procedures on is the reaction times of people. There is a popular website called humanbenchmark.com that has a basic reaction time test where a participant must wait for the red screen to turn green, then and only then when they perceive the color change would they then click the screen and their reaction time is calculated from the time the screen turned green to when they clicked their mouse. I intend to take my fully charged laptop with my wired mouse to several areas to collect data from various locations at various times of day. The response variable is the reaction time. I’m still debating between either an average or median of 5 or 10 trials per person for the final recorded result. The independent variables are going to be:
+
+Age: quantitative, self reported,
+Average sleep: quantitative, self reported,
+Average exercise per week: quantitative, self reported,
+Average hours of gaming per week: quantitative, self reported,
+Hours awake: quantitative, self reported,
+Gpa: quantitative, self reported,
+Time of day: quantitative, objective,
+Drug usage: categorical, binary, no=0, yes=1, entail like any stimulants, depressants, caffeine, etc… ,
+Left or right handed: categorical, binary, left = 0, right = 1,
+Tiredness level: categorical, 5 categories, 0=not tired, 1=somewhat, 2=tired, 3=very tired, 4=dead,
+Sex: categorical, binary, 0=female, 1=male,
+
+Total quantitative variables: 7
+Total categorical variables: 4
+	drug usage: 0/1 = +1 indicator variables 
+	left or right handed: 0/1 = +1 indicator variables
+	tiredness level: 1 to 5 = +4 indicator variables
+	sex: 0/1 = +1 indicator variables
+Total categorical variables broken down to indicator variables = 7
+Total variables: 14
+Minimum Observations: 28

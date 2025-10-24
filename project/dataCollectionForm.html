@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html>
+  <body oncontextmenu="return false" style="background-color: rgb(234, 114, 234)">
+    <h1>Human Benchmark Data Collection Form</h1>
+
+    <p style="color: rgb(4, 0, 255)">WARNING!</p>
+    <p style="color: rgb(4, 0, 255)">
+      This data will be made public through
+      <a
+        target="_blank"
+        rel="noopener noreferrer"
+        href="http://github.com/AlanDorn/linear-regression-human-benchmark"
+        >github</a
+      >
+      with no identifiable information. If you are not comfortable with this data
+      being public do not continue with this form.
+    </p>
+
+    <h2>
+      The intended purpose of this data is to be used for linear regression to
+      identify a best fitting model.
+    </h2>
+
+    <div id="form">
+      <form id="dataCollectionForm">
+        <label for="TOD">Time of day:</label><br />
+        <div id="current_time"></div>
+
+        <br />
+        <label for="age">Age:</label><br />
+        <input
+          type="number"
+          id="Age"
+          name="Age"
+          placeholder="18+"
+          min="18"
+          max="100"
+          onmouseleave="if(value<18) value=18; if(value>100) value=100;"
+          onfocusout="if(value<18) value=18; if(value>100) value=100;"
+          required
+        />
+        <br />
+
+        <br />
+        <label for="sex">Sex: </label><br />
+        <input type="radio" id="Sex_html" name="Sex_html" value="0" required />
+        <label for="Sex">female</label><br />
+        <input type="radio" id="Sex_html" name="Sex_html" value="1" />
+        <label for="Sex">male</label><br />
+
+        <br />
+        <label for="avgSleep">Average Hours Of Sleep:</label><br />
+        <input
+          type="number"
+          id="AverageSleep"
+          name="AverageSleep"
+          placeholder="0+"
+          min="0"
+          max="24"
+          onkeyup="if(value<0) value=0; if(value>24) value=24;"
+          required
+        /><br />
+
+        <br />
+        <label for="avgGaming">Average Hours Of Gaming A Week:</label><br />
+        <input
+          type="number"
+          id="avgGaming"
+          name="avgGaming"
+          placeholder="0+"
+          min="0"
+          max="168"
+          onkeyup="if(value<0) value=0; if(value>168) value=168;"
+          required
+        /><br />
+
+        <br />
+        <label for="awakeTime">Estimated Hours awake:</label><br />
+        <input
+          type="number"
+          id="awake"
+          name="awake"
+          placeholder="0+"
+          min="0"
+          max="265"
+          onkeyup="if(value<0) value=0; if(value>265) value=265;"
+          required
+        /><br />
+
+        <br />
+        <label for="approxGPA">Approximate GPA:</label><br />
+        <input
+          type="number"
+          id="GPA"
+          name="GPA"
+          placeholder="0.0 - 4.0"
+          step="0.1"
+          min="0.0"
+          max="4.0"
+          onkeyup="if(value<0.0) value=0.0; if(value>4.0) value=4.0;"
+          required
+        /><br />
+
+        <br />
+        <label for="drugUsage" s
+          >Currently on drugs? (stimulants like caffeine counts): </label
+        ><br />
+        <input
+          type="radio"
+          id="drug_usage_html"
+          name="drug_usage"
+          value="0"
+          required
+        />
+        <label for="drugUsage">no</label><br />
+        <input type="radio" id="drug_usage_html" name="drug_usage" value="1" />
+        <label for="drugUsage">yes</label><br />
+
+        <br />
+        <label for="handedness">Handedness: </label><br />
+        <input type="radio" id="handed" name="handed" value="0" required />
+        <label for="handedness">Left handed</label><br />
+        <input type="radio" id="handed" name="handed" value="1" />
+        <label for="handedness">Right handed</label><br />
+
+        <br />
+        <label for="tiredLevels">Tiredness: </label><br />
+        <input type="radio" id="tired" name="tired" value="0" required />
+        <label for="tiredLevels">not tired</label><br />
+        <input type="radio" id="tired" name="tired" value="1" />
+        <label for="tiredLevels">somewhat tired</label><br />
+        <input type="radio" id="tired" name="tired" value="2" />
+        <label for="tiredLevels">tired</label><br />
+        <input type="radio" id="tired" name="tired" value="3" />
+        <label for="tiredLevels">Very tired</label><br />
+        <input type="radio" id="tired" name="tired" value="4" />
+        <label for="tiredLevels">dead (tired)</label><br />
+
+        <br />
+        <label for="avgSleep"
+          >Final time from
+          <a
+            target="_blank"
+            rel="noopener noreferrer"
+            href="https://humanbenchmark.com/tests/reactiontime"
+            >human benchmark website</a
+          >: </label
+        ><br />
+        <input
+          type="number"
+          id="HBtime"
+          name="HBtime"
+          placeholder="0+"
+          min="0"
+          max="10000"
+          onkeyup="if(value<0) value=0; if(value>10000) value=10000;"
+          required
+        /><br />
+
+        <br />
+        <input type="submit" value="Submit" />
+      </form>
+    </div>
+
+    <style>
+      body {
+        font-family: Tahoma;
+        font-size: 1.1em;
+      }
+      h1 {
+        text-align: center;
+      }
+      h2 {
+        text-align: center;
+      }
+      p {
+        text-align: center;
+      }
+      form {
+        text-align: left;
+      }
+      #form {
+        width: 50%;
+        margin-left: 40%;
+        text-align: center;
+      }
+    </style>
+
+    <script>
+      document.onkeydown = function (e) {
+        if (e.ctrlKey && e.shiftKey && e.keyCode == "I".charCodeAt(0)) {
+          return false;
+        }
+      };
+
+      (function updateTime() {
+        var time = new Date().toLocaleString({
+          hour12: true,
+        });
+
+        document.getElementById("current_time").innerHTML = time;
+
+        requestAnimationFrame(updateTime);
+      })();
+
+      const HEADERS = [
+        "Timestamp",
+        "Age",
+        "Sex",
+        "AverageSleep",
+        "AverageHoursOfGaming",
+        "HoursAwake",
+        "GPA",
+        "DrugUsage",
+        "Handedness",
+        "Tiredness",
+        "HumanBenchmarkTime",
+      ];
+
+      const CSVEscape = (event) => {
+        if (event == null) return "";
+        const string = String(event);
+        //return /[",\n]/.test(string) ? `"${string.replace(/"/g, '""')}"` : string;
+        return event;
+      };
+
+      const toCSVRow = (obj) =>
+        HEADERS.map((headers) => CSVEscape(obj[headers] ?? "")).join(",") + "\n";
+      let fileHandle = null;
+
+      function collectForm(form) {
+        const formData = new FormData(form);
+        const get = (data) => formData.get(data) ?? "";
+        return {
+          Timestamp: new Date().toISOString(),
+          Age: get("Age"),
+          Sex: get("Sex_html"),
+          AverageSleep: get("AverageSleep"),
+          AverageHoursOfGaming: get("avgGaming"),
+          HoursAwake: get("awake"),
+          GPA: get("GPA"),
+          DrugUsage: get("drug_usage"),
+          Handedness: get("handed"),
+          Tiredness: get("tired"),
+          HumanBenchmarkTime: get("HBtime"),
+        };
+      }
+
+      async function ensureCSVChosen() {
+        if (fileHandle) return;
+        fileHandle = await window.showSaveFilePicker({
+          suggestedName: "dataCollectionForm.csv",
+          types: [{ description: "CSV", accept: { "text/csv": [".csv"] } }],
+        });
+        const myCSVfile = await fileHandle.getFile();
+        if (myCSVfile.size === 0) {
+          const setupwrite2CSV = await fileHandle.createWritable({
+            keepExistingData: false,
+          });
+          await setupwrite2CSV.write(HEADERS.join(",") + "\n");
+          await setupwrite2CSV.close();
+        }
+      }
+
+      async function appendCSVRow(rowText) {
+        await ensureCSVChosen();
+        const file = await fileHandle.getFile();
+        const write2CSV = await fileHandle.createWritable({
+          keepExistingData: true,
+        });
+        await write2CSV.seek(file.size);
+        await write2CSV.write(rowText);
+        await write2CSV.close();
+      }
+
+      (function () {
+        const form = document.getElementById("dataCollectionForm");
+
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+
+          if (!form.reportValidity()) return;
+
+          if (!("showSaveFilePicker" in window)) {
+            alert(
+              "wrong browser dawg, it don't support local appendage. Use Chrome/Edge pls."
+            );
+            return;
+          }
+          const row = toCSVRow(collectForm(form));
+          try {
+            await appendCSVRow(row);
+            alert("Saved to CSV. Cya later dawg!");
+            form.reset();
+          } catch (err) {
+            console.error(err);
+            alert("Could not write to file. Either close CSV or go next.");
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
